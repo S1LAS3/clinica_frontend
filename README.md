@@ -11,7 +11,6 @@ Interface web responsiva (mobile-first) para gerenciamento e agendamento de aten
 
 - **Autenticação (`/login` e `/cadastro`)**
   - Login e cadastro de novos usuários com validação de formulário e feedback visual.
-  - Botões de preenchimento rápido para demonstração (`aluno@clinica.edu` e `admin@clinica.edu`).
   - Redirecionamento automático conforme o perfil (`admin` → `/admin`, aluno → `/aluno`).
 
 - **Área do Aluno (`/aluno`)**

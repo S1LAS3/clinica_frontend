@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, KeyRound, Loader2, LogIn, Mail, Sparkles } from 'lucide-react';
+import { Eye, EyeOff, KeyRound, Loader2, LogIn, Mail } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { getErrorMessage } from '../services/api';
@@ -16,12 +16,6 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-
-  const fillDemo = (demoEmail, demoPassword) => {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setError('');
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -140,32 +134,6 @@ export default function LoginPage() {
             Criar conta gratuita
           </Link>
         </p>
-
-        {/* Nota discreta de demonstração */}
-        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-2">
-            <Sparkles className="h-3.5 w-3.5 text-teal-600" />
-            Acesso rápido para demonstração
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => fillDemo('aluno@clinica.edu', '123456')}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-left text-xs hover:border-teal-300 hover:bg-teal-50/40 transition-colors"
-            >
-              <span className="block font-semibold text-slate-700">Aluno</span>
-              <span className="block truncate text-[11px] text-slate-500">aluno@clinica.edu</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo('admin@clinica.edu', '123456')}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-left text-xs hover:border-teal-300 hover:bg-teal-50/40 transition-colors"
-            >
-              <span className="block font-semibold text-slate-700">Admin</span>
-              <span className="block truncate text-[11px] text-slate-500">admin@clinica.edu</span>
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );
